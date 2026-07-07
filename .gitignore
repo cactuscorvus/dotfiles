@@ -1,0 +1,10 @@
+# Ignore secrets
+.ssh/
+.gnupg/
+.netrc
+*.key
+*.pem
+
+# Ignore local-only files
+.DS_Store
+.local/

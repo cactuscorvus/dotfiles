@@ -1,0 +1,118 @@
+# Options section
+setopt correct                                                  # Auto correct mistakes
+setopt extendedglob                                             # Extended globbing. Allows using regular expressions with *
+setopt nocaseglob                                               # Case insensitive globbing
+setopt rcexpandparam                                            # Array expension with parameters
+setopt nocheckjobs                                              # Don't warn about running processes when exiting
+setopt numericglobsort                                          # Sort filenames numerically when it makes sense
+setopt nobeep                                                   # No beep
+setopt appendhistory                                            # Immediately append history instead of overwriting
+setopt histignorealldups                                        # If a new command is a duplicate, remove the older one
+setopt autocd                                                   # if only directory path is entered, cd there.
+setopt inc_append_history                                       # save commands are added to the history immediately, otherwise only when shell exits.
+setopt histignorespace                                          # Don't save commands that start with space
+setopt interactivecomments 					# allow comments in interactive mode
+setopt magicequalsubst     					# enable filename expansion for arguments of the form ‘anything=expression’
+setopt nonomatch           					# hide error message if there is no match for the pattern
+setopt notify              					# report the status of background jobs immediately
+setopt promptsubst         					# enable command substitution in prompt
+
+# Completion features
+#zstyle ':completion:*' matcher-list 'm:{[:lower:][:upper:]}={[:upper:][:lower:]}' # Case insensitive tab completion
+zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"         # Colored completion (different colors for dirs/files/etc)
+zstyle ':completion:*' rehash true                              # automatically find new executables in path 
+zstyle ':completion:*' menu select                              # Highlight menu selection
+zstyle ':completion:*' accept-exact '*(N)'
+zstyle ':completion:*' use-cache on
+zstyle ':completion:*' cache-path ~/.zsh/cache
+zstyle ':completion:*' auto-description 'specify: %d'
+zstyle ':completion:*' completer _expand _complete
+zstyle ':completion:*' format 'Completing %d'
+zstyle ':completion:*' group-name ''
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+zstyle ':completion:*' list-prompt %SAt %p: Hit TAB for more, or the character to insert%s
+zstyle ':completion:*' select-prompt %SScrolling active: current selection at %p%s
+zstyle ':completion:*' use-compctl false
+zstyle ':completion:*' verbose true
+zstyle ':completion:*:kill:*' command 'ps -u $USER -o pid,%cpu,tty,cputime,cmd'
+
+# History configurations
+HISTFILE=~/.zhistory
+HISTSIZE=100000
+SAVEHIST=100000
+export EDITOR=/usr/bin/nvim
+export VISUAL=/usr/bin/nvim
+WORDCHARS=${WORDCHARS//\/[&.;]}                                 # Don't consider certain characters part of the word
+
+# hide EOL sign ('%')
+PROMPT_EOL_MARK=""
+
+## Keybindings section
+bindkey -e
+bindkey ' ' magic-space                         # do history expansion on space
+bindkey '^[[5~' up-line-or-history              # Page Up: Move to previous history item
+bindkey '^[[6~' down-line-or-history            # Page Down: Move to next history item
+
+bindkey '^[[5;2~' up-line-or-history            # Shift+Page Up: Fixes "2~" output in tmux
+bindkey '^[[6;2~' down-line-or-history          # Shift+Page Down: Fixes "2~" output in tmux
+bindkey '^U' backward-kill-line                 # ctrl + U
+bindkey '^[[3;5~' kill-word                     # ctrl + Supr
+bindkey "^[[1;5D" backward-word                 # Bind Ctrl+Left and Ctrl+Right
+bindkey "^[[1;5C" forward-word                          
+bindkey "^[[1;3D" backward-word                 # Bind Alt+Left and Alt+Right
+bindkey "^[[1;3C" forward-word
+
+# History configurations
+setopt hist_expire_dups_first # delete duplicates first when HISTFILE size exceeds HISTSIZE
+setopt hist_ignore_dups       # ignore duplicated commands history list
+setopt hist_ignore_space      # ignore commands that start with space
+setopt hist_verify            # show command with history expansion to user before running it
+#setopt share_history         # share command history data
+
+## Alias section
+alias cp="cp -i"                                                # Confirm before overwriting something
+alias df='df -h'                                                # Human-readable sizes
+alias free='free -m'                                            # Show sizes in MB
+alias gitu='git add . && git commit && git push'
+alias ll='ls -lh'						# list format humanreadable
+alias lh='ls -lah'						# list format all including hidden humanreadable
+alias l='ls -CF'
+alias f='find'							# find
+alias clr='clear'						# clear terminal
+alias cl='clear'						# clear terminal
+alias history='history 0'					# force zsh to show the complete history
+
+# Theming section  
+autoload -U compinit colors zcalc
+compinit -d
+colors
+
+# Color man pages
+export LESS_TERMCAP_mb=$'\E[01;32m'
+export LESS_TERMCAP_md=$'\E[01;32m'
+export LESS_TERMCAP_me=$'\E[0m'
+export LESS_TERMCAP_se=$'\E[0m'
+export LESS_TERMCAP_so=$'\E[01;47;34m'
+export LESS_TERMCAP_ue=$'\E[0m'
+export LESS_TERMCAP_us=$'\E[01;36m'
+export LESS=-R
+
+# Fix BAT tmux scrolling issue
+# --mouse enables mouse support in less
+# -R ensures bat's colors work
+# -F exits if the file is small
+export BAT_PAGER="less --mouse -RF"
+
+# File and Dir colors for ls and other outputs
+export LS_OPTIONS='--color=auto'
+eval "$(dircolors -b)"
+alias ls='ls $LS_OPTIONS'
+
+# Export podman socket path
+export DOCKER_HOST="unix://$XDG_RUNTIME_DIR/podman/podman.sock"
+
+# Zoxide Setup
+eval "$(zoxide init zsh)"
+
+# Enable Starship
+eval "$(starship init zsh)"
