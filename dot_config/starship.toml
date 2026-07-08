@@ -110,7 +110,15 @@ format = '[[ $symbol $branch ](bold fg:foreground bg:selection)]($style)'
 
 [git_status]
 style = "bg:selection"
-format = '[[($all_status$ahead_behind )](bold fg:foreground bg:selection)]($style)'
+format = '[[($ahead_behind )](fg:purple bg:selection)[$staged](fg:green bg:selection)[$modified](fg:yellow bg:selection)[$untracked](fg:blue bg:selection)[$renamed](fg:cyan bg:selection)[$deleted](fg:red bg:selection)[$conflicted](fg:red bold bg:selection)]($style)'
+ahead = "⇡"
+behind = "⇣"
+staged = "[+$count](fg:green bg:selection)"
+modified = "[!$count](fg:yellow bg:selection)"
+untracked = "[?$count](fg:blue bg:selection)"
+renamed = "[»$count](fg:cyan bg:selection)"
+deleted = "[✘$count](fg:red bold bg:selection)"
+conflicted = "[=$count](fg:red bold bg:selection)"
 
 [nodejs]
 symbol = ""
