@@ -62,7 +62,7 @@ bindkey "^[[1;5C" forward-word
 bindkey "^[[1;3D" backward-word                 # Bind Alt+Left and Alt+Right
 bindkey "^[[1;3C" forward-word
 
-# History configurations
+## History configurations
 setopt hist_expire_dups_first # delete duplicates first when HISTFILE size exceeds HISTSIZE
 setopt hist_ignore_dups       # ignore duplicated commands history list
 setopt hist_ignore_space      # ignore commands that start with space
@@ -70,24 +70,26 @@ setopt hist_verify            # show command with history expansion to user befo
 #setopt share_history         # share command history data
 
 ## Alias section
-alias cp="cp -i"                                                # Confirm before overwriting something
-alias df='df -h'                                                # Human-readable sizes
-alias free='free -m'                                            # Show sizes in MB
+alias cp="cp -i"                        # Confirm before overwriting something
+alias df='df -h'                        # Human-readable sizes
+alias free='free -m'                    # Show sizes in MB
 alias gitu='git add . && git commit && git push'
-alias ll='ls -lh'						# list format humanreadable
-alias lh='ls -lah'						# list format all including hidden humanreadable
-alias l='ls -CF'
 alias f='find'							# find
 alias clr='clear'						# clear terminal
 alias cl='clear'						# clear terminal
-alias history='history 0'					# force zsh to show the complete history
+alias history='history 0'			    # force zsh to show the complete history
+alias l='eza -F --icons'
+alias ls='eza --icons --group-directories-first'
+alias ll='eza -lb --git --icons --group-directories-first'
+alias la='eza -lbhga --icons --group-directories-first'
+alias lt='eza --tree --icons'
 
-# Theming section  
+## Theming section  
 autoload -U compinit colors zcalc
 compinit -d
 colors
 
-# Color man pages
+## Color man pages
 export LESS_TERMCAP_mb=$'\E[01;32m'
 export LESS_TERMCAP_md=$'\E[01;32m'
 export LESS_TERMCAP_me=$'\E[0m'
@@ -97,22 +99,20 @@ export LESS_TERMCAP_ue=$'\E[0m'
 export LESS_TERMCAP_us=$'\E[01;36m'
 export LESS=-R
 
-# Fix BAT tmux scrolling issue
+## Fix BAT tmux scrolling issue
 # --mouse enables mouse support in less
 # -R ensures bat's colors work
 # -F exits if the file is small
 export BAT_PAGER="less --mouse -RF"
 
-# File and Dir colors for ls and other outputs
-export LS_OPTIONS='--color=auto'
-eval "$(dircolors -b)"
-alias ls='ls $LS_OPTIONS'
+## Eza Configuration
+export EZA_CONFIG_DIR='$HOME/.config/eza'
 
 # Export podman socket path
 export DOCKER_HOST="unix://$XDG_RUNTIME_DIR/podman/podman.sock"
 
-# Zoxide Setup
+## Zoxide Setup
 eval "$(zoxide init zsh)"
 
-# Enable Starship
+## Enable Starship
 eval "$(starship init zsh)"
