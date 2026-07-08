@@ -109,8 +109,8 @@ style = "bg:comment"
 format = '[[ $symbol $branch ](bold fg:foreground bg:selection)]($style)'
 
 [git_status]
-style = "bg:comment"
-format = '[[($all_status$ahead_behind )](fg:foreground bg:green)]($style)'
+style = "bg:selection"
+format = '[[($all_status$ahead_behind )](bold fg:foreground bg:selection)]($style)'
 
 [nodejs]
 symbol = ""
