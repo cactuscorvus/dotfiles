@@ -1,0 +1,40 @@
+{
+    "workbench.colorTheme": "Dracula Theme",
+    "editor.fontFamily": "'SpaceMono Nerd Font Mono', 'Droid Sans Mono', 'monospace', monospace",
+    "editor.fontWeight": "550",
+    "editor.fontSize": 16,
+    "terminal.integrated.stickyScroll.enabled": false,
+    "containers.containerClient": "com.microsoft.visualstudio.containers.podman",
+    "containers.orchestratorClient": "com.microsoft.visualstudio.orchestrators.podmancompose",
+
+    "telemetry.editStats.enabled": false,
+    "telemetry.feedback.enabled": false,
+    "telemetry.telemetryLevel": "off",
+
+    "dev.containers.dockerPath": "podman",
+    "dev.containers.dockerComposePath": "podman-compose",
+
+    "chat.agent.enabled": false,
+    "chat.agent.codeBlockProgress": false,
+    "chat.disableAIFeatures": true,
+    "chat.extensionUnification.enabled": false,
+
+    "python.analysis.typeCheckingMode": "basic",
+
+    "vscode-neovim.neovimInitVimPaths.linux": "/home/onyx/.config/nvim/init.lua",
+    "vscode-neovim.neovimExecutablePaths.linux": "/usr/bin/nvim",
+    "extensions.experimental.affinity": {
+        "asvetliakov.vscode-neovim": 1
+    },
+    "vscode-neovim.compositeKeys": {
+        "jj": {
+            "command": "vscode-neovim.escape",
+        },
+    },
+    "editor.minimap.enabled": false,
+    "update.mode": "start",
+
+    "ansible.validation.lint.autoFixOnSave": true,
+    "ansible.lightspeed.enabled": false,
+    "ansible.lightspeed.suggestions.enabled": false,
+}

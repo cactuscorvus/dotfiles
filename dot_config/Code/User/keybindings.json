@@ -1,0 +1,16 @@
+// Place your key bindings in this file to override the defaults
+
+
+// Scroll up by line using Shift+Up/Down
+[
+    {
+        "key": "shift+up",
+        "command": "workbench.action.terminal.scrollUp",
+        "when": "terminalFocus"
+    },
+    {
+        "key": "shift+down",
+        "command": "workbench.action.terminal.scrollDown",
+        "when": "terminalFocus"
+    }
+]
